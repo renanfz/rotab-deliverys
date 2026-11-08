@@ -57,4 +57,4 @@ npm run dev
 O app abre em `http://localhost:5173`.
 
 ## Requisitos
-[Requisitos funcionais e não funcionais](./docs/requests.md)
+[Requisitos funcionais e não funcionais](./docs/requisitos.md.md)
