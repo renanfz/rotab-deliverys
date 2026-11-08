@@ -1,40 +1,60 @@
+# Rota B · Controle de entregas
 
-# 📦Rota B - Controle de Entregas - MVP
+App web mobile-first para motoristas de distribuição alimentícia acompanharem as entregas do dia.
 
-## Objetivo
-O **Rota B** é um aplicativo web **mobile-first** projetado especificamente para **Motoristas de Distribuição Alimentícia** gerenciarem suas rotas diárias de entrega para supermercados, bares e restaurantes. 
+🔗 Demo: https://renanfz.github.io/rotab-deliverys/ · Feito com React, TypeScript e Tailwind CSS
 
-O foco central deste MVP é validar o fluxo de trabalho (workflow) do motorista em campo, garantindo uma interface extremamente simples, rápida e adaptada para o uso na rua.
+<p align="center">
+  <img src="docs/img/screen1.png" width="250" alt="Lista de rotas do dia">
+  <img src="docs/img/screen2.png" width="250" alt="Rota com progresso e mapa">
+  <img src="docs/img/screen3.png" width="250" alt="Detalhe da entrega">
+</p>
 
-Do ponto de vista técnico, o projeto demonstra boas práticas de arquitetura no frontend, destacando a separação clara entre estado armazenado (dados brutos da API) e estado derivado (cálculos de progresso feitos localmente), além de consumo eficiente de APIs RESTful e roteamento dinâmico.
+## O que o app faz
+- Lista as rotas do dia, com cidade e data
+- Mostra o progresso da rota (ex.: 7 de 12 entregas concluídas)
+- Lista as paradas na ordem configurada e exibe o percurso em um mini mapa (MapLibre)
+- Mostra os dados da entrega: cliente, endereço e detalhes
+- Abre o endereço no app de mapas do celular (Google Maps, Waze)
+- Permite marcar a entrega como concluída
 
----
+## Decisões técnicas
+- **Estado armazenado x derivado:** a API guarda só os dados brutos (entregas e status). O progresso da rota é calculado no frontend a partir deles, então não existe um contador separado para ficar dessincronizado.
+- **Rotas dinâmicas:** `/rota/:routeId` e `/rota/:routeId/entrega/:deliveryId`, com React Router. Cada tela tem URL própria.
+- **Escrita com feedback:** o PATCH de confirmação trava o botão durante a requisição e, se falhar, mostra um Toast e mantém o usuário na tela para tentar de novo.
+- **Navegação externa:** o endereço na tela de detalhes abre o app de mapas do aparelho.
 
-## Requisitos Funcionais (RF)
-Ações que o sistema deve permitir ao usuário realizar:
+## Limitações (de propósito)
+- API mockada com json-server, sem backend real
+- Sem login nem controle de usuários
+- A API da demo está no plano gratuito do Render: a primeira requisição pode levar cerca de 1 minuto
 
-- [RF01] Listagem de Rotas: O sistema deve listar as rotas disponíveis do dia, informando a cidade e a data.
-- [RF02] Progresso da Rota: Ao abrir uma rota, o sistema deve calcular e exibir o progresso em tempo real (ex: "7 de 12 entregas concluídas").
-- [RF03] Sequência de Paradas: O sistema deve listar as entregas de uma rota respeitando estritamente a ordem de parada configurada.
-- [RF04] Visualizacao do Percurso: Ao abrir uma rota o sistema exibe um mini mapa (MapLibre) que exibe o percurso das rotas
-- [RF05] Detalhes da Entrega: O sistema deve exibir os dados da entrega selecionada, incluindo cliente , endereço completo e o resumo da NFe.
-- [RF06] Visualização de Itens da NFe: O sistema deve permitir que o usuário visualize a lista detalhada de produtos de uma NFe (nome e quantidade) através de um modal.
-- [RF07] Integração com GPS: O sistema deve permitir abrir o endereço do cliente no aplicativo de mapas nativo do dispositivo (ex: Google Maps, Waze).
-- [RF08] Confirmação de Entrega: O sistema deve permitir que o usuário marque uma entrega pendente como "concluída".
+## Como rodar
 
----
+Precisa de Node.js 22 e npm.
 
-## 🛠️ Requisitos Não Funcionais (RNF)
-Restrições técnicas, de usabilidade e arquitetura do sistema:
+```bash
+git clone https://github.com/renanfz/rotab-deliverys.git
+cd rotab-deliverys
+npm install
+cp .env.example .env
+```
 
-- [RNF01] Stack Tecnológica: O frontend deve ser desenvolvido utilizando React e TypeScript.
-- [RNF02] Roteamento: A navegação deve utilizar React Router, garantindo URLs amigáveis e independentes para acessar as rotas (/rota/:id) e os detalhes da entrega (/rota/:routeId/entrega/:deliveryId).
-- [RNF03] Interface: O design deve ser estritamente mobile-first, otimizado para uso em telas pequenas com uma das mãos.
-- [RNF04] Autenticação: O MVP não possuirá sistema de login ou controle de usuários (fluxo simplificado).
-- [RNF05] Integração de API: O app deve consumir uma API RESTful mockada (SERVER-JSON), realizando leitura de recursos aninhados e mutação de status via método PATCH.
+O mini mapa usa o MapTiler. Crie uma chave gratuita em https://cloud.maptiler.com e cole em `VITE_MAPTILER_KEY` no arquivo `.env`. Sem a chave, o mapa não carrega.
 
-- [RNF06] Mapas Nativos: O aplicativo não deve carregar SDKs pesados de mapas na interface. A navegação externa deve ser feita nativamente via chamadas de intenção (ex: geo:latitude,longitude).
-- [RNF07] Feedback Visual e Tratamento de Erros: Telas de leitura (GET) devem exibir estados de Loading iniciais. Ações de escrita (PATCH) devem travar o botão com um Loading interno e, em caso de erro, exibir um alerta visual (Toast) mantendo o usuário na tela para uma nova tentativa.
+Em um terminal, suba a API mock (json-server) em `http://localhost:3001`:
 
-## Usuarios do sistema
-- Motorista / Entregador
+```bash
+npm run api
+```
+
+Em outro, suba o frontend:
+
+```bash
+npm run dev
+```
+
+O app abre em `http://localhost:5173`.
+
+## Requisitos
+[Requisitos funcionais e não funcionais](./docs/requests.md)
