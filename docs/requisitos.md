@@ -16,18 +16,18 @@ Ações que o sistema permite ao usuário:
 
 - **RF01 · Listagem de rotas:** listar as rotas disponíveis do dia, com cidade e data.
 - **RF02 · Progresso da rota:** ao abrir uma rota, exibir o progresso (ex.: "7 de 12 entregas concluídas"), recalculado a cada entrega confirmada.
-- **RF03 · Sequência de paradas:** listar as entregas da rota na ordem de parada configurada.
-- **RF04 · Visualização do percurso:** exibir, na tela da rota, um mini mapa embutido (MapLibre) com o percurso.
-- **RF05 · Detalhes da entrega:** exibir cliente, endereço completo e detalhes.
-- **RF06 · Abrir no app de mapas:** abrir o endereço do cliente no Google Maps.
+- **RF03 · Visualização do percurso:** exibir, na tela da rota, um mini mapa embutido (MapLibre) com o percurso.
+- **RF04 · Detalhes da entrega:** exibir cliente, endereço completo e detalhes.
+- **RF05 · Abrir no app de mapas:** abrir o endereço do cliente no Google Maps.
+- **RF06 · Ligar para o estabelecimento:** abrir o app de telefone para contatar o estabelecimento da entrega. Na demo, o número é fictício.
 - **RF07 · Confirmação de entrega:** marcar uma entrega pendente como concluída.
 
 ## Requisitos não funcionais (RNF)
 
-Restrições técnicas, de usabilidade e de arquitetura:
+Restrições técnicas, de usabilidade e de arquitetura: e
 
 - **RNF01 · Stack:** frontend em React e TypeScript, com Vite e Tailwind CSS.
-- **RNF02 · Roteamento:** navegação com React Router, com URLs próprias para cada rota (`/rota/:routeId`) e para cada entrega (`/rota/:routeId/entrega/:deliveryId`).
+- **RNF02 · Roteamento:** navegação com React Router, com URLs próprias para cada rota (`/route?id=0&progress=0`) e para cada entrega (`delivery?id=0`).
 - **RNF03 · Interface:** mobile-first, pensada para telas pequenas e uso com uma das mãos.
 - **RNF04 · Autenticação:** o MVP não tem login nem controle de usuários.
 - **RNF05 · API:** consumo de uma API REST mockada com json-server, com leitura de recursos aninhados e atualização de status via `PATCH`.
