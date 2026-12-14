@@ -13,9 +13,9 @@ App web mobile-first para motoristas de distribuição alimentícia acompanharem
 ## O que o app faz
 - Lista as rotas do dia, com cidade e data
 - Mostra o progresso da rota (ex.: 7 de 12 entregas concluídas)
-- Lista as paradas na ordem configurada e exibe o percurso em um mini mapa (MapLibre)
+- Lista as paradas e exibe o percurso em um mini mapa (MapLibre)
 - Mostra os dados da entrega: cliente, endereço e detalhes
-- Abre o endereço no app de mapas do celular (Google Maps, Waze)
+- Abre o endereço no app de mapas do celular (Google Maps)
 - Permite marcar a entrega como concluída
 
 ## Decisões técnicas
@@ -28,6 +28,7 @@ App web mobile-first para motoristas de distribuição alimentícia acompanharem
 - API mockada com json-server, sem backend real
 - Sem login nem controle de usuários
 - A API da demo está no plano gratuito do Render: a primeira requisição pode levar cerca de 1 minuto
+- Visualização da NFe ainda não disponível (em breve)
 
 ## Como rodar
 
