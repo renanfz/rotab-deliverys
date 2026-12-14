@@ -20,7 +20,7 @@ App web mobile-first para motoristas de distribuição alimentícia acompanharem
 
 ## Decisões técnicas
 - **Estado armazenado x derivado:** a API guarda só os dados brutos (entregas e status). O progresso da rota é calculado no frontend a partir deles, então não existe um contador separado para ficar dessincronizado.
-- **Rotas dinâmicas:** `/rota/:routeId` e `/rota/:routeId/entrega/:deliveryId`, com React Router. Cada tela tem URL própria.
+- **Rotas dinâmicas:** `/route?id=0&progress=0` e `delivery?id=0`, com React Router. Cada tela tem URL própria.
 - **Escrita com feedback:** o PATCH de confirmação trava o botão durante a requisição e, se falhar, mostra um Toast e mantém o usuário na tela para tentar de novo.
 - **Navegação externa:** o endereço na tela de detalhes abre o app de mapas do aparelho.
 
