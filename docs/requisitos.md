@@ -19,7 +19,7 @@ Ações que o sistema permite ao usuário:
 - **RF03 · Sequência de paradas:** listar as entregas da rota na ordem de parada configurada.
 - **RF04 · Visualização do percurso:** exibir, na tela da rota, um mini mapa embutido (MapLibre) com o percurso.
 - **RF05 · Detalhes da entrega:** exibir cliente, endereço completo e detalhes.
-- **RF06 · Abrir no app de mapas:** abrir o endereço do cliente no app de mapas do aparelho (ex.: Google Maps, Waze).
+- **RF06 · Abrir no app de mapas:** abrir o endereço do cliente no Google Maps.
 - **RF07 · Confirmação de entrega:** marcar uma entrega pendente como concluída.
 
 ## Requisitos não funcionais (RNF)
